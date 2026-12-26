@@ -14,3 +14,7 @@ Codex PCB Toolkit V4 是独立适配和集成版本。各上游作者保留相�
 | [JLC CLI skill](https://github.com/Annmlo/JLC_CLI_SKILL/tree/3f506859660c2749620db336941ffb276c8dcacc) | 不随包分发。仅在选择 `--with-jlc-cli` 时从原仓库获取，请遵守原作者条款。 |
 
 统一入口、安装流程、校验、版本检查和本地兼容性测试由本项目整合。包内的来源记录在 `pcb-suite/references/sources.json`。未捆绑宿主托管的浏览器、PDF、表格技能和系统安装器，也没有附带编辑器、私有项目和历史备份。
+
+## 通用聊天版 4.1
+
+专题资料改编自 [Annmlo 原项目](https://github.com/Annmlo/SchematicPCBlayoutSkill/tree/430db28a35f6341eb5afcaaf20cc06bf4e167a50)，保留署名、来源和原始许可。整理了标题、链接及聊天场景说明，并添加中文卡片和客户端。此为独立适配版，免费提供，请勿转售原资料或其适配副本。

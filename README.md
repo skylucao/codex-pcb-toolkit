@@ -1,10 +1,37 @@
 # Codex PCB Toolkit
 
-给 Codex 用的 PCB 设计工具箱。用一个 `$pcb-suite` 入口调用电路设计、原理图审查、嘉立创 EDA、KiCad、PCB 布局布线和出板复核技能。
+**PCB 设计助理，支持豆包、DeepSeek、Codex 和其他文本对话工具。** 从读原理图、电源预算、逐针核对，到布局布线、替料比价和打样复核。
 
-**V4 公开精简版**　[下载安装包](https://github.com/skylucao/codex-pcb-toolkit/raw/refs/heads/main/pcb-toolkit-v4.zip) · [校验值](SHA256SUMS.txt) · [测试与限制](TESTS.md) · [来源和许可](THIRD-PARTY-NOTICES.md)
+## 用豆包、DeepSeek 或其他聊天助手
 
-## 快速安装
+**手机上最快的用法**　打开 [PCB-AI.txt](https://raw.githubusercontent.com/skylucao/codex-pcb-toolkit/main/PCB-AI.txt)，复制文字到新对话。也可以保存为 TXT，在支持附件的聊天中把文件和问题一起发送。打开 [豆包](https://www.doubao.com/chat/) 或 [DeepSeek](https://chat.deepseek.com/)，接着输入下面这句。
+
+```text
+请按 PCB-AI.txt 的检查方法处理我的问题。先告诉我最重要的风险，标出依据、改法和验证步骤。我的问题是……
+```
+
+**不方便传文件时**　复制这段简版指令，另起一行写你的问题即可。
+
+```text
+请作为我的 PCB 设计助理。按任务选择电源、原理图、接口、布局布线、BOM 或打样检查。先说明结论和依据，再按风险列出位置、问题、改法与复验方法。区分图上可见、规格保证、假设和未知，计算写出单位。核对连接器观察方向、脚号及回流路径。对冲突资料给出最小核实步骤，不猜料号或库存。看不到的附件、未运行的 DRC、未写入的工程和未实测的项目请明确标出。只分析资料，不替我上传或下单。
+```
+
+**想挑选任务时**　[下载通用工具包](https://github.com/skylucao/codex-pcb-toolkit/raw/refs/heads/main/PCB-Chat.zip)，解压并用浏览器打开 `PCB-Chat.html`。选一项任务、填参数、点“复制完整指令”，到目标对话粘贴。页面本地生成，不读取密钥或上传资料。网页可离线使用，外部聊天服务需要自行打开。
+
+| 想做什么 | 选择 |
+| --- | --- |
+| 直接看图或检查计算 | [中文手册 · 22 张检查卡](PCB-AI.txt)，用对话助手能读取的资料 |
+| 安装到支持 SKILL.md 的工具 | [独立技能包](https://github.com/skylucao/codex-pcb-toolkit/raw/refs/heads/main/pcb-assistant.zip)，解压后保留整个 `pcb-assistant` 目录，按宿主说明导入。附 6 个专题 |
+| 用代码接入豆包或 DeepSeek | [通用工具包](https://github.com/skylucao/codex-pcb-toolkit/raw/refs/heads/main/PCB-Chat.zip) 内的 `pcb_chat.py`，参阅 [使用与自测](MULTI-AI.md) |
+| 在 Codex 里用完整本地工具 | [V4 安装包](https://github.com/skylucao/codex-pcb-toolkit/raw/refs/heads/main/pcb-toolkit-v4.zip)，29 个离线技能，另可选装 CLI 指引 |
+
+> 聊天版 4.1 是独立的文字工作流。它不会给聊天工具新增读图、控制桌面、修改嘉立创工程或运行 DRC 的权限。新对话如未保留资料，请重新粘贴。上传原理图和采购信息前先脱敏。
+
+[自测例题与 API 用法](MULTI-AI.md) · [文件校验值](SHA256SUMS.txt) · [原 V4 测试](TESTS.md) · [来源和许可](THIRD-PARTY-NOTICES.md)
+
+## Codex 本地版 V4
+
+如需本地工程处理，可用 `$pcb-suite` 调用已有设计技能。以下步骤只针对 [pcb-toolkit-v4.zip](https://github.com/skylucao/codex-pcb-toolkit/raw/refs/heads/main/pcb-toolkit-v4.zip)。
 
 需要 Python 3.10 或更新版本。下载 **pcb-toolkit-v4.zip**，在下载目录打开终端。运行前可先查看 [安装器源码](installer.py)，核对下载文件的 SHA-256。
 
